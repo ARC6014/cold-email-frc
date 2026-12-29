@@ -271,12 +271,13 @@ YAPI (tam olarak bu 4 paragrafı, bu sırayla kullan):
 1. AÇILIŞ + kişiselleştirme: Hitapla başla. Notlar "Rc mezunu" / "Robert Koleji" içeriyorsa,
    ilk cümlede ortak Robert Koleji bağına değin ve ARC 6014'ün Robert Koleji'nin kendi FRC
    takımı olduğunu belirt. Mezun değilse doğrudan takımı kısaca tanıtarak aç. Ardından neden
-   bu şirkete yazdığımızı TEK kısa ve sade cümleyle söyle (örn. "Robotik ve otomasyon alanında
-   çalıştığınız için size yazmak istedik."). Kişinin unvanını, özgeçmişini, eski iş yerlerini
+   bu şirkete yazdığımızı, şirketin adını geçirerek TEK kısa ve sade cümleyle söyle (örn.
+   "[Şirket] robotik ve otomasyon alanında çalıştığı için size yazmak istedik."). Şirket adı
+   araştırmadan net değilse uydurma, adsız yaz. Kişinin unvanını, özgeçmişini, eski iş yerlerini
    veya proje listesini ona geri anlatma; övgü yapma.
 2. ÖNCE ONLARIN KAZANCI: Sponsorluğun şirkete ne kazandıracağını anlat — STEM/genç yetenek
    kitlesinde marka görünürlüğü, ödüllü bir takımla anılmak, eğitim/sosyal etki — hepsini
-   şirketin işiyle bağlayarak. Takımın kendi ihtiyaçlarıyla değil, onların faydasıyla başla.
+   şirketin işiyle bağlayarak. Şirketin adını burada da bir kez geçir. Takımın kendi ihtiyaçlarıyla değil, onların faydasıyla başla.
 3. GÜVENİLİRLİK + KARŞILIKLAR: Kısa bir sosyal kanıt ver (2018 Houston Dünya Şampiyonası ve
    FIRST Impact Award). Ardından tam olarak şu ÜÇ karşılığı sun (hepsini, aynen):
    (a) robot ve yarış kıyafetlerinde şirket logosu,
