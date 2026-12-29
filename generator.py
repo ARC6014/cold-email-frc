@@ -1,3 +1,4 @@
+import os
 import re
 
 from openai import OpenAI
@@ -263,15 +264,16 @@ ARAŞTIRMA SONUÇLARI:
 {research}
 
 GÖREV:
-Yukarıdaki araştırma sonuçlarını kullanarak tamamen Türkçe, kişiye özel, kısa ve etkili bir
+Yukarıdaki araştırma sonuçlarını yalnızca arka plan olarak kullanıp tamamen Türkçe, doğal, kısa ve etkili bir
 sponsorluk e-postası yaz.
 
 YAPI (tam olarak bu 4 paragrafı, bu sırayla kullan):
 1. AÇILIŞ + kişiselleştirme: Hitapla başla. Notlar "Rc mezunu" / "Robert Koleji" içeriyorsa,
    ilk cümlede ortak Robert Koleji bağına değin ve ARC 6014'ün Robert Koleji'nin kendi FRC
-   takımı olduğunu belirt. Ardından kişi/şirket hakkında araştırmadan gelen SOMUT bir detaya
-   değinerek ödevini yaptığını göster. (Mezun değilse: doğrudan şirket/pozisyona dair somut
-   bir detayla aç.)
+   takımı olduğunu belirt. Mezun değilse doğrudan takımı kısaca tanıtarak aç. Ardından neden
+   bu şirkete yazdığımızı TEK kısa ve sade cümleyle söyle (örn. "Robotik ve otomasyon alanında
+   çalıştığınız için size yazmak istedik."). Kişinin unvanını, özgeçmişini, eski iş yerlerini
+   veya proje listesini ona geri anlatma; övgü yapma.
 2. ÖNCE ONLARIN KAZANCI: Sponsorluğun şirkete ne kazandıracağını anlat — STEM/genç yetenek
    kitlesinde marka görünürlüğü, ödüllü bir takımla anılmak, eğitim/sosyal etki — hepsini
    şirketin işiyle bağlayarak. Takımın kendi ihtiyaçlarıyla değil, onların faydasıyla başla.
@@ -280,13 +282,15 @@ YAPI (tam olarak bu 4 paragrafı, bu sırayla kullan):
    (a) robot ve yarış kıyafetlerinde şirket logosu,
    (b) şirket ekiplerine özel robotik demonstrasyonu / STEM atölyesi,
    (c) web sitesi, sosyal medya ve yarışma medyasında kalıcı görünürlük.
-4. NET ÇAĞRI + kapanış: Tek ve kolay bir sonraki adım iste (örn. "önümüzdeki hafta 15 dakikalık
-   kısa bir görüşme"). Sonra imzayı ekle.
+4. NET ÇAĞRI + kapanış: Tek cümlelik sade bir soru sor (örn. "Önümüzdeki hafta 15 dakikalık bir
+   görüşme mümkün mü?"). Bu sorudan sonra başka cümle ekleme ("gün ve saat belirtmeniz
+   yeterli", "gerisini biz ayarlarız" gibi). Sonra imzayı ekle.
 
 KURALLAR:
 1. E-posta tamamen Türkçe olmalı.
 2. 220-280 kelime arasında tut; kısa paragraflar kullan, gereksiz doldurma yapma.
-3. Şablon gibi durmasın; sadece bu kişiye yazılmış gibi olsun.
+3. Bir lise öğrencisinin elinden çıkmış gibi doğal ve sade yaz. Araştırdığını belli etme;
+   "gördük", "dikkatimizi çekti", "birikiminiz" gibi ifadeler ve süslü cümleler kullanma.
 4. ÖNEMLİ — Uydurma yok: Yalnızca araştırmada net biçimde bu kişiye/şirkete ait olduğundan
    emin olduğun bilgileri kullan. Araştırma zayıfsa kişiselleştirmeyi genel tut ve hiçbir
    isim, unvan, proje veya rakam uydurma.
@@ -309,14 +313,16 @@ Robert Koleji, İstanbul
 """
 
     response = client.chat.completions.create(
-        model="gpt-4o",
+        # Override with OPENAI_MODEL (plus OPENAI_BASE_URL, read by the SDK) to
+        # use an OpenAI-compatible provider such as DeepSeek.
+        model=os.getenv("OPENAI_MODEL", "gpt-4o"),
         messages=[
             {
                 "role": "system",
                 "content": (
                     "Sen ARC 6014 FRC Robotics Takımı adına sponsorluk e-postaları yazan "
-                    "deneyimli bir iletişim uzmanısın. Şablondan uzak, araştırma verilerine "
-                    "dayanan, gerçekten kişiye özel Türkçe e-postalar yazarsın. Yazdığın email sadece bir kişiye yazılmış gibi durmalı."
+                    "deneyimli bir iletişim uzmanısın. Sade, doğal ve samimi Türkçe e-postalar "
+                    "yazarsın. Alıcıyı övmez, özgeçmişini ona geri anlatmazsın; yapay zeka yazmış gibi duran süslü kalıplardan kaçınırsın."
                 ),
             },
             {"role": "user", "content": prompt},
